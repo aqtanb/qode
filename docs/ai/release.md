@@ -26,14 +26,14 @@ Never re-push or move a `v*` tag. Disabling the deploy workflow first doesn't re
 | `code-quality.yml` | Runs `spotlessCheck` and `checkFullyQualifiedNames` |
 | `ci-debug.yml` | Debug CI build |
 | `deploy-internal.yml` | Deploys to Play internal testing on pushed `v*` tags |
-| `supabase-keep-alive.yml` | Queries `qode-dev` and `qode-prod` daily |
+| `supabase-keep-alive.yml` | Queries `qode-dev` and `qode-prod` five times every 4 hours |
 | `supabase-backup.yml` | Daily encrypted `pg_dump` of `qode-prod`; see `docs/ai/backend.md` for its secrets |
 
 Pushing a `v*` tag publishes. Treat it as a production action.
 
 If the commit step fails with "Changes cannot be sent for review automatically", the app has changes that need manual review, such as after a removal. Add `changesNotSentForReview: true` to the upload step, push a new tag, then send the changes for review in Play Console under Publishing overview.
 
-Scheduled workflows run only from the default branch, so the keep-alive and backup start once they reach `main`.
+Scheduled workflows run only from the default branch, `dev`.
 
 Release builds connect to Supabase `qode-prod`, using the URL, publishable key and web client ID committed in the Gradle files. `WEB_CLIENT_ID` in `local.properties` overrides the client ID, and CI doesn't set it. Don't publish a Supabase release before prod has its data and the release and Play signing SHA-1s are in the `qodein` Android app, or Google sign-in fails.
 
