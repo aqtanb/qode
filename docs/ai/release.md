@@ -1,6 +1,6 @@
 # Release
 
-Verified at: b73efc4d
+Verified at: c47cd50e
 Covers: `.github/workflows`, `androidApp/build.gradle.kts`, `gradle/libs.versions.toml`
 
 ## Version
@@ -25,9 +25,12 @@ Never re-push or move a `v*` tag. Disabling the deploy workflow first doesn't re
 |---|---|
 | `code-quality.yml` | Runs `spotlessCheck` and `checkFullyQualifiedNames` |
 | `ci-debug.yml` | Debug CI build |
+| `ios.yml` | Builds the iPhone app for the simulator; see `docs/ai/ios.md` |
+| `web.yml` | Lints, type-checks, format-checks and builds the website; see `docs/ai/web.md` |
 | `deploy-internal.yml` | Deploys to Play internal testing on pushed `v*` tags |
 | `supabase-keep-alive.yml` | Queries `qode-dev` and `qode-prod` five times every 4 hours |
 | `supabase-backup.yml` | Daily encrypted `pg_dump` of `qode-prod`; see `docs/ai/backend.md` for its secrets |
+| `deals-fetch.yml` | Daily: uploads new Telegram deals to `qode-prod`'s private `deals-inbox` bucket and starts the import routine |
 
 Pushing a `v*` tag publishes. Treat it as a production action.
 
